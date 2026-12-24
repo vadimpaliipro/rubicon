@@ -88,7 +88,7 @@ function mount(box,w,p){box.innerHTML='<div class="gcw-load">Загружаем 
  f.onload=function(){var l=box.querySelector('.gcw-load');if(l)l.remove()};box.appendChild(f);
  window.addEventListener('message',function(e){if(!e.data||e.data.uniqName!==w.key)return;if(e.data.height)f.style.height=e.data.height+'px'})}
 function goal(n){try{ym(115245886,'reachGoal',n)}catch(e){}}
-var END=new Date('2026-12-31T23:59:59+03:00').getTime();
+var END=new Date('2026-12-28T23:59:59+03:00').getTime();
 function tick(){var s=Math.max(0,Math.floor((END-Date.now())/1000)),d=Math.floor(s/86400),h=String(Math.floor(s%86400/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),x=String(s%60).padStart(2,'0');
  document.querySelectorAll('[data-timer]').forEach(function(e){e.textContent=(d?d+' дн. ':'')+h+':'+m+':'+x})}
 tick();setInterval(tick,1000);

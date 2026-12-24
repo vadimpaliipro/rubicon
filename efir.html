@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0E0B08">
+<title>Цены эфира · РУБИКОН</title>
+<style>
+@font-face{font-family:CG;font-weight:600;src:url(cormorant-garamond-cyrillic-600-normal.woff2)}
+@font-face{font-family:CG;font-weight:600;src:url(cormorant-garamond-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Forum;src:url(forum-cyrillic-400-normal.woff2)}
+@font-face{font-family:Forum;src:url(forum-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:In;font-weight:400;src:url(inter-cyrillic-400-normal.woff2)}
+@font-face{font-family:In;font-weight:400;src:url(inter-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:In;font-weight:600;src:url(inter-cyrillic-600-normal.woff2)}
+@font-face{font-family:In;font-weight:600;src:url(inter-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(900px 420px at 50% 0%,rgba(233,190,90,.14),transparent 60%),#0E0B08;color:#F1E6CF;font:400 16px/1.55 In,system-ui,sans-serif;min-height:100vh}
+a{color:#E8C77E}
+.wrap{max-width:1080px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;height:48px}
+.logo{font:400 22px/1 Forum,serif;letter-spacing:.14em;color:#F0D58C;text-decoration:none}
+.secure{font-size:13px;color:#B9A57C;white-space:nowrap}
+.k{font:400 11px Forum,serif;letter-spacing:.3em;text-transform:uppercase;color:#C9A24A;margin-top:26px}
+h1{font:600 clamp(32px,6vw,52px)/1.02 CG,Georgia,serif;color:#F0D58C;margin:8px 0 10px}
+.lead{color:#CDBD9A;max-width:720px}
+.card{background:#FBF6EA;color:#1C150F;border-radius:22px;border:1px solid #CDB98E;box-shadow:0 24px 60px -24px rgba(0,0,0,.6);padding:clamp(20px,3vw,30px)}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;margin-top:24px;align-items:start}
+.card h2{font:600 28px/1.1 CG,Georgia,serif;margin-bottom:6px}
+.sub{color:#4A3B2B;font-size:14px;margin-bottom:16px}
+.gcw{min-height:420px}.gcw iframe{display:block;width:100%;border:0;min-height:420px}
+.gcw-load{padding:40px 0;text-align:center;color:#4A3B2B;font-weight:600}
+.legal{font-size:12px;color:#4A3B2B;text-align:center;margin-top:12px;line-height:1.45}.card a{color:#7A5A12}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#7A5A12;margin-bottom:8px}
+.inc{list-style:none;border-top:1px solid #CDB98E;padding-top:10px;margin:12px 0 14px}
+.inc li{display:flex;gap:10px;padding:4px 0;font-size:15px;color:#4A3B2B}.inc li::before{content:"✓";color:#7A5A12;font-weight:700}
+.sum{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-top:1px solid #CDB98E;padding-top:12px}
+.old{color:#4A3B2B;font-size:14px}.now{font:600 40px/1 CG,Georgia,serif}
+.timer{margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:#1C150F;color:#F1E6CF}
+.timer b{font:600 17px/1 In;color:#F0D58C;font-variant-numeric:tabular-nums}.timer span{font-size:13px;color:#B9A57C}
+.trust{display:grid;gap:6px;margin-top:14px;font-size:14px;color:#4A3B2B}
+.btn{display:block;text-align:center;margin-top:16px;padding:15px;border-radius:16px;background:linear-gradient(#F0D58C,#C9A24A);font:600 16px In;color:#1B140D;text-decoration:none;border:0;cursor:pointer;width:100%;box-shadow:0 0 26px rgba(233,190,90,.35)}
+footer{padding:26px 0 10px;color:#8E7B55;font-size:12px;line-height:1.6;text-align:center}footer a{color:#8E7B55}
+@media (max-width:820px){.grid{grid-template-columns:1fr}.order{order:-1}}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:24px}.tiers .card{display:flex;flex-direction:column}.tiers .inc{flex:1}.btn.alt{background:transparent;border:1px solid #C9A24A;box-shadow:none;margin-top:10px}
+@media (max-width:820px){.tiers{grid-template-columns:1fr}}
+</style>
+<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
+ym(115245886,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115245886" style="position:absolute;left:-9999px;" alt=""></div></noscript>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head><body>
+<div class="wrap">
+ <div class="bar"><a class="logo" href="./">РУБИКОН</a><div class="secure">🔒 Защищённая оплата</div></div>
+ <div class="k">Только для участников эфира</div>
+ <h1 id="h">Цены эфира</h1>
+ <p class="lead" id="lead"></p>
+ <div class="tiers" id="tiers"></div>
+ <section class="card" id="formcard" style="display:none;margin-top:22px;max-width:640px">
+  <h2 id="fh"></h2>
+  <p class="sub" id="fsub"></p>
+  <div id="gcw" class="gcw"></div>
+  <p class="legal">Оплачивая, вы принимаете условия <a href="oferta.html" target="_blank" rel="noopener">публичной оферты</a> и даёте <a href="https://vadimpalii.pro/consent" target="_blank" rel="noopener">согласие на обработку персональных данных</a>.</p>
+ </section>
+</div><footer class="wrap">© Вадим Палий, 2026 · ИП Пак Диана Валериановна · ИНН 302502015806 · ОГРНИП 321302500024762<br>
+<a href="oferta.html">Оферта</a> · <a href="https://vadimpalii.pro/privacy">Политика конфиденциальности</a> · <a href="https://vadimpalii.pro/consent">Согласие на обработку данных</a></footer>
+<script>var T={
+ bronze:{name:'Bronze',old:'30 000 ₽',price:'17 990 ₽',acc:'Доступ к материалам — 3 месяца',inc:['Записи программы: уроки, колоды'],
+   pay:{id:'1707649',key:'6b1e50392d86db1122c09bfaa9922b6606efd845'},book:{id:'1707652',key:'9c8ad289f954b5c2f3a492211225e947c9c9073d'}},
+ silver:{name:'Silver',old:'50 000 ₽',price:'26 990 ₽',acc:'Доступ к материалам — 6 месяцев',inc:['Записи программы: уроки, колоды','Тренажёр в боте','Golden Stone, 1000 денариев на игру','Куратор и чат с участниками','Бонус-модуль «Интонации и речь»','Бонус-урок «Одежда под свой архетип»','4 закрытых онлайн-кинопросмотра с разбором','Турнир с ценными призами'],
+   pay:{id:'1707650',key:'ceea6ce4832685a1d9e8e0bd83db1b151c851f56'},book:{id:'1707653',key:'396894444d3ffbe5e4a30a9d06c828fac67a568c'}},
+ gold:{name:'Gold',old:'150 000 ₽',price:'94 990 ₽',acc:'Доступ к материалам — 12 месяцев',inc:['Всё из тарифа Silver','Мастер-группа: 2 месяца личной работы с Вадимом Палий, до 10 человек','Участие — после предварительного согласования'],
+   pay:{id:'1707651',key:'361715f51d58ef2275aa61b1e76dd89f2d1831f3'},book:{id:'1707654',key:'f5877c7617d03541b10c62ae5b0c1b2da806961f'}}
+};
+function utm(){var q=new URLSearchParams(location.search),p=new URLSearchParams();
+ ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(function(k){if(q.get(k))p.set(k,q.get(k))});
+ var cid=q.get('cid');if(cid&&/^[0-9a-f-]{20,}$/i.test(cid)){p.set('utm_content',cid);p.set('utm_term',cid);if(!p.get('utm_source'))p.set('utm_source','bot')}
+ if(!p.get('utm_source'))p.set('utm_source','efir');
+ try{var u=new URL(location.href);p.forEach(function(v,k){u.searchParams.set(k,v)});history.replaceState(null,'',u.toString())}catch(e){}
+ return p}
+function mount(box,w,p){box.innerHTML='<div class="gcw-load">Загружаем форму…</div>';var f=document.createElement('iframe');
+ f.name='gcw'+w.id;f.title='Форма оплаты';f.allow='payment';
+ f.src='https://platform2learn.ru/pl/lite/widget/widget?'+p.toString()+'&id='+w.id+'&ref='+encodeURIComponent(document.referrer)+'&loc='+encodeURIComponent(location.href);
+ f.onload=function(){var l=box.querySelector('.gcw-load');if(l)l.remove()};box.appendChild(f);
+ window.addEventListener('message',function(e){if(!e.data||e.data.uniqName!==w.key||!f.isConnected)return;if(e.data.height)f.style.height=e.data.height+'px'})}
+function goal(n){try{ym(115245886,'reachGoal',n)}catch(e){}}
+(function(){var q=new URLSearchParams(location.search),book=q.get('book')==='1',p=utm(),box=document.getElementById('tiers');
+ document.getElementById('h').textContent=book?'Бронь цены эфира за 5 000 ₽':'Цены эфира';
+ document.getElementById('lead').textContent=book?'Выберите тариф и внесите 5 000 ₽. Цена эфира закрепится за вами, остаток оплатите до старта курса 25 января 2027 по ссылке из письма. 5 000 ₽ засчитываются в стоимость тарифа.':'Выберите тариф. Оплата картой РФ, через СБП, картой другой страны или частями. Доступ приходит после полной оплаты.';
+ box.innerHTML=['bronze','silver','gold'].map(function(k){var x=T[k];return '<div class="card"><div class="eyebrow">'+x.name+'</div><div class="sum" style="border:0;padding:0"><div class="old"><s>'+x.old+'</s></div><div class="now">'+x.price+'</div></div><ul class="inc">'+x.inc.concat([x.acc]).map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul>'
+  +(book?'<button class="btn" data-k="'+k+'" data-m="book">Внести 5 000 ₽</button><button class="btn alt" data-k="'+k+'" data-m="pay">Оплатить полностью</button>'
+        :'<button class="btn" data-k="'+k+'" data-m="pay">Оплатить '+x.price+'</button><button class="btn alt" data-k="'+k+'" data-m="book">Забронировать за 5 000 ₽</button>')+'</div>'}).join('');
+ function open(k,m){var x=T[k];goal('efir_'+m+'_'+k);
+  document.getElementById('fh').textContent=(m==='book'?'Бронь тарифа ':'Тариф ')+x.name+' — '+x.price;
+  document.getElementById('fsub').textContent=m==='book'?'После формы откроется страница оплаты: нажмите «Оплатить частично — 5 000 руб.». Остаток можно оплатить позже по той же ссылке из письма.':'Чек и доступ придут на почту, укажите её без ошибок.';
+  var c=document.getElementById('formcard');c.style.display='block';mount(document.getElementById('gcw'),x[m],p);c.scrollIntoView({behavior:'smooth'})}
+ box.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b)open(b.dataset.k,b.dataset.m)});
+ goal('efir_page');var t=(q.get('t')||'').toLowerCase();if(T[t])open(t,book?'book':'pay')})();
+</script></body></html>

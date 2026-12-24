@@ -48,7 +48,7 @@ ym(115245886,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webv
 <div class="wrap">
  <div class="bar"><a class="logo" href="./">РУБИКОН</a><div class="secure">🔒 Защищённая оплата</div></div>
  <div class="k">Бронь цены</div>
- <h1>Закрепите цену до 31 декабря за 5 000 ₽</h1>
+ <h1>Закрепите цену до 28 декабря за 5 000 ₽</h1>
  <p class="lead">Выберите тариф и внесите 5 000 ₽. Цена тарифа закрепится за вами, остаток оплатите до старта курса 25 января 2027 по ссылке из письма. 5 000 ₽ засчитываются в стоимость тарифа.</p>
  <div class="timer" style="max-width:420px;margin-top:16px"><span>До повышения цены</span><b data-timer>—</b></div>
  <div class="grid" style="grid-template-columns:repeat(3,1fr)" id="tiers"></div>
@@ -81,7 +81,7 @@ function mount(box,w,p){box.innerHTML='<div class="gcw-load">Загружаем 
  f.onload=function(){var l=box.querySelector('.gcw-load');if(l)l.remove()};box.appendChild(f);
  window.addEventListener('message',function(e){if(!e.data||e.data.uniqName!==w.key)return;if(e.data.height)f.style.height=e.data.height+'px'})}
 function goal(n){try{ym(115245886,'reachGoal',n)}catch(e){}}
-var END=new Date('2026-12-31T23:59:59+03:00').getTime();
+var END=new Date('2026-12-28T23:59:59+03:00').getTime();
 function tick(){var s=Math.max(0,Math.floor((END-Date.now())/1000)),d=Math.floor(s/86400),h=String(Math.floor(s%86400/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),x=String(s%60).padStart(2,'0');
  document.querySelectorAll('[data-timer]').forEach(function(e){e.textContent=(d?d+' дн. ':'')+h+':'+m+':'+x})}
 tick();setInterval(tick,1000);
