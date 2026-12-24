@@ -62,11 +62,11 @@ ym(115245886,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webv
 <a href="oferta.html">Оферта</a> · <a href="https://vadimpalii.pro/privacy">Политика конфиденциальности</a> · <a href="https://vadimpalii.pro/consent">Согласие на обработку данных</a></footer>
 <style>@media (max-width:820px){#tiers{grid-template-columns:1fr!important}}</style>
 <script>var T={
- bronze:{name:'Bronze',old:'30 000 ₽',price:'19 990 ₽',acc:'Доступ к материалам — 3 месяца',inc:['Записи программы: уроки, колоды','Тренажёр в боте','Игра Golden Stone'],
+ bronze:{name:'Bronze',old:'30 000 ₽',price:'19 990 ₽',acc:'Доступ к материалам — 6 месяцев',inc:['Записи программы: уроки, колоды','Тренажёр в боте','Игра Golden Stone'],
    pay:{id:'1705334',key:'1979b70de1f3037f029e0345de14e2cf3fd07f0b'},book:{id:'1705337',key:'63e4828d47e2c37e4f995c1576d718f1ee9da968'}},
  silver:{name:'Silver',old:'50 000 ₽',price:'29 990 ₽',acc:'Доступ к материалам — 6 месяцев',inc:['Записи программы: уроки, колоды','Тренажёр в боте','Golden Stone, 1000 денариев на игру','Куратор и чат с участниками','Бонус-модуль «Интонации и речь»','Бонус-урок «Одежда под свой архетип»','4 закрытых онлайн-кинопросмотра с разбором','Турнир с ценными призами'],
    pay:{id:'1705335',key:'1d3dc7b39e4f8ba6af055c7550fd5e35ccc357f2'},book:{id:'1705338',key:'bb28e7721f265fa5526b8953a510c6e09a81045d'}},
- gold:{name:'Gold',old:'150 000 ₽',price:'99 990 ₽',acc:'Доступ к материалам — 12 месяцев',inc:['Всё из тарифа Silver','Мастер-группа: 2 месяца личной работы с Вадимом Палий, до 10 человек','Вход по заявке: бронь 5 000 ₽ или полная оплата, затем заявка. Прошли отбор после брони — оплачиваете остаток. Не прошли — переходите в Silver или возвращаем деньги'],
+ gold:{name:'Gold',old:'150 000 ₽',price:'99 990 ₽',acc:'Доступ к материалам — 12 месяцев',inc:['Всё из тарифа Silver','Мастер-группа: 2 месяца личной работы с Вадимом Палий, до 10 человек','Сначала внесите 5 000 ₽, чтобы закрепить лучшую цену, затем оставьте заявку на мастер-группу. Прошли отбор — оплачиваете остаток. Не прошли — переходите в Silver или возвращаем деньги'],
    pay:{id:'1705336',key:'b2c4657024bb63dad2022ea89a94396d51b3499d'},book:{id:'1705339',key:'14bc69aab57cfe544ff97972e051380314710f61'}}
 };
 function utm(){var q=new URLSearchParams(location.search),p=new URLSearchParams();
@@ -86,9 +86,9 @@ function tick(){var s=Math.max(0,Math.floor((END-Date.now())/1000)),d=Math.floor
  document.querySelectorAll('[data-timer]').forEach(function(e){e.textContent=(d?d+' дн. ':'')+h+':'+m+':'+x})}
 tick();setInterval(tick,1000);
 (function(){var p=utm(),box=document.getElementById('tiers');
- box.innerHTML=['bronze','silver','gold'].map(function(k){var x=T[k];return '<div class="card"><div class="eyebrow">'+x.name+'</div><div class="sum" style="border:0;padding:0"><div class="old"><s>'+x.old+'</s></div><div class="now">'+x.price+'</div></div><ul class="inc">'+x.inc.concat([x.acc]).map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul><button class="btn" data-k="'+k+'">Внести 5 000 ₽</button></div>'}).join('');
+ box.innerHTML=['bronze','silver','gold'].map(function(k){var x=T[k];return '<div class="card" id="'+k+'"><div class="eyebrow">'+x.name+'</div><div class="sum" style="border:0;padding:0"><div class="old"><s>'+x.old+'</s></div><div class="now">'+x.price+'</div></div><ul class="inc">'+x.inc.concat([x.acc]).map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul><button class="btn" data-k="'+k+'">Внести 5 000 ₽</button></div>'}).join('');
  box.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;var k=b.dataset.k,x=T[k];
   goal('book_'+k);document.getElementById('fh').textContent='Бронь тарифа '+x.name+' по цене '+x.price;
   var c=document.getElementById('formcard');c.style.display='block';mount(document.getElementById('gcw'),x.book,p);c.scrollIntoView({behavior:'smooth'})});
  goal('book_page')})();
-</script></body></html>
+</script><script>(function(){var e=location.hash&&document.getElementById(location.hash.slice(1));if(e)e.scrollIntoView()})()</script></body></html>
