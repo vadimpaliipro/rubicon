@@ -86,9 +86,9 @@ function tick(){var s=Math.max(0,Math.floor((END-Date.now())/1000)),d=Math.floor
  document.querySelectorAll('[data-timer]').forEach(function(e){e.textContent=(d?d+' дн. ':'')+h+':'+m+':'+x})}
 tick();setInterval(tick,1000);
 (function(){var p=utm(),box=document.getElementById('tiers');
- box.innerHTML=['bronze','silver','gold'].map(function(k){var x=T[k];return '<div class="card"><div class="eyebrow">'+x.name+'</div><div class="sum" style="border:0;padding:0"><div class="old"><s>'+x.old+'</s></div><div class="now">'+x.price+'</div></div><ul class="inc">'+x.inc.concat([x.acc]).map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul><button class="btn" data-k="'+k+'">Внести 5 000 ₽</button></div>'}).join('');
+ box.innerHTML=['bronze','silver','gold'].map(function(k){var x=T[k];return '<div class="card" id="'+k+'"><div class="eyebrow">'+x.name+'</div><div class="sum" style="border:0;padding:0"><div class="old"><s>'+x.old+'</s></div><div class="now">'+x.price+'</div></div><ul class="inc">'+x.inc.concat([x.acc]).map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul><button class="btn" data-k="'+k+'">Внести 5 000 ₽</button></div>'}).join('');
  box.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;var k=b.dataset.k,x=T[k];
   goal('book_'+k);document.getElementById('fh').textContent='Бронь тарифа '+x.name+' по цене '+x.price;
   var c=document.getElementById('formcard');c.style.display='block';mount(document.getElementById('gcw'),x.book,p);c.scrollIntoView({behavior:'smooth'})});
  goal('book_page')})();
-</script></body></html>
+</script><script>(function(){var e=location.hash&&document.getElementById(location.hash.slice(1));if(e)e.scrollIntoView()})()</script></body></html>
