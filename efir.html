@@ -83,13 +83,13 @@ function mount(box,w,p){box.innerHTML='<div class="gcw-load">Загружаем 
 function goal(n){try{ym(115245886,'reachGoal',n)}catch(e){}}
 (function(){var q=new URLSearchParams(location.search),book=q.get('book')==='1',p=utm(),box=document.getElementById('tiers');
  document.getElementById('h').textContent=book?'Бронь цены эфира за 5 000 ₽':'Цены эфира';
- document.getElementById('lead').textContent=book?'Выберите тариф и внесите 5 000 ₽. Цена эфира закрепится за вами, остаток оплатите до старта курса 25 января 2027 по ссылке из письма. 5 000 ₽ засчитываются в стоимость тарифа.':'Выберите тариф. Оплата картой РФ, через СБП, картой другой страны или частями. Доступ приходит после полной оплаты.';
+ document.getElementById('lead').textContent=book?'Выберите тариф и внесите 5 000 ₽. Цена эфира закрепится за вами на 7 дней: остаток оплатите до 1 января включительно по ссылке из письма. 5 000 ₽ засчитываются в стоимость тарифа.':'Выберите тариф. Оплата картой РФ, через СБП, картой другой страны или частями. Доступ приходит после полной оплаты.';
  box.innerHTML=['bronze','silver','gold'].map(function(k){var x=T[k];return '<div class="card"><div class="eyebrow">'+x.name+'</div><div class="sum" style="border:0;padding:0"><div class="old"><s>'+x.old+'</s></div><div class="now">'+x.price+'</div></div><ul class="inc">'+x.inc.concat([x.acc]).map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul>'
   +(book?'<button class="btn" data-k="'+k+'" data-m="book">Внести 5 000 ₽</button><button class="btn alt" data-k="'+k+'" data-m="pay">Оплатить полностью</button>'
         :'<button class="btn" data-k="'+k+'" data-m="pay">Оплатить '+x.price+'</button><button class="btn alt" data-k="'+k+'" data-m="book">Забронировать за 5 000 ₽</button>')+'</div>'}).join('');
  function open(k,m){var x=T[k];goal('efir_'+m+'_'+k);
   document.getElementById('fh').textContent=(m==='book'?'Бронь тарифа ':'Тариф ')+x.name+' — '+x.price;
-  document.getElementById('fsub').textContent=m==='book'?'После формы откроется страница оплаты: нажмите «Оплатить частично — 5 000 руб.». Остаток можно оплатить позже по той же ссылке из письма.':'Чек и доступ придут на почту, укажите её без ошибок.';
+  document.getElementById('fsub').textContent=m==='book'?'После формы откроется страница оплаты: нажмите «Оплатить частично — 5 000 руб.». Остаток оплатите в течение 7 дней по той же ссылке из письма.':'Чек и доступ придут на почту, укажите её без ошибок.';
   var c=document.getElementById('formcard');c.style.display='block';mount(document.getElementById('gcw'),x[m],p);c.scrollIntoView({behavior:'smooth'})}
  box.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b)open(b.dataset.k,b.dataset.m)});
  goal('efir_page');var t=(q.get('t')||'').toLowerCase();if(T[t])open(t,book?'book':'pay')})();
