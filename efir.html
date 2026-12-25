@@ -67,7 +67,7 @@ ym(115245886,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webv
  silver:{name:'Silver',old:'50 000 ₽',price:'27 990 ₽',acc:'Доступ к материалам — 6 месяцев',inc:['Записи программы: уроки, колоды','Тренажёр в боте','Доступ в игру Golden Stone','Мини-курс «Рестарт: биохакинг»','Куратор и чат с участниками','Прямые эфиры с разборами раз в неделю','Бонус-модуль «Интонации и речь»','Бонус-урок «Одежда под свой архетип»','4 закрытых онлайн-кинопросмотра с разбором','Турнир с ценными призами'],
    pay:{id:'1707650',key:'ceea6ce4832685a1d9e8e0bd83db1b151c851f56'},book:{id:'1707653',key:'396894444d3ffbe5e4a30a9d06c828fac67a568c'}},
  gold:{name:'Gold',old:'150 000 ₽',price:'95 990 ₽',acc:'Доступ к материалам — 12 месяцев',inc:['Всё из тарифа Silver','Прямые эфиры с разборами раз в неделю','Мастер-группа: 2 месяца личной работы с Вадимом Палий, до 10 человек','Сначала внесите 5 000 ₽, чтобы закрепить лучшую цену, затем оставьте заявку на мастер-группу. Прошли отбор — оплачиваете остаток. Не прошли — переходите в Silver или возвращаем деньги'],
-   pay:{id:'1707651',key:'361715f51d58ef2275aa61b1e76dd89f2d1831f3'},book:{id:'1707654',key:'f5877c7617d03541b10c62ae5b0c1b2da806961f'}}
+   book:{id:'1707654',key:'f5877c7617d03541b10c62ae5b0c1b2da806961f'}}
 };
 function utm(){var q=new URLSearchParams(location.search),p=new URLSearchParams();
  ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(function(k){if(q.get(k))p.set(k,q.get(k))});
@@ -85,9 +85,10 @@ function goal(n){try{ym(115245886,'reachGoal',n)}catch(e){}}
  document.getElementById('h').textContent=book?'Бронь цены эфира за 5 000 ₽':'Цены эфира';
  document.getElementById('lead').textContent=book?'Выберите тариф и внесите 5 000 ₽. Цена эфира закрепится за вами на 7 дней: остаток оплатите до 1 января включительно по ссылке из письма. 5 000 ₽ засчитываются в стоимость тарифа.':'Выберите тариф. Оплата картой РФ, через СБП, картой другой страны или частями. Доступ приходит после полной оплаты.';
  box.innerHTML=['bronze','silver','gold'].map(function(k){var x=T[k];return '<div class="card"><div class="eyebrow">'+x.name+'</div><div class="sum" style="border:0;padding:0"><div class="old"><s>'+x.old+'</s></div><div class="now">'+x.price+'</div></div><ul class="inc">'+x.inc.concat([x.acc]).map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul>'
-  +(book?'<button class="btn" data-k="'+k+'" data-m="book">Внести 5 000 ₽</button><button class="btn alt" data-k="'+k+'" data-m="pay">Оплатить полностью</button>'
+  +(k==='gold'?'<button class="btn" data-k="gold" data-m="book">'+(book?'Внести 5 000 ₽':'Забронировать за 5 000 ₽')+'</button>'
+        :book?'<button class="btn" data-k="'+k+'" data-m="book">Внести 5 000 ₽</button><button class="btn alt" data-k="'+k+'" data-m="pay">Оплатить полностью</button>'
         :'<button class="btn" data-k="'+k+'" data-m="pay">Оплатить '+x.price+'</button><button class="btn alt" data-k="'+k+'" data-m="book">Забронировать за 5 000 ₽</button>')+'</div>'}).join('');
- function open(k,m){var x=T[k];goal('efir_'+m+'_'+k);
+ function open(k,m){var x=T[k];if(!x[m])m='book';goal('efir_'+m+'_'+k);
   document.getElementById('fh').textContent=(m==='book'?'Бронь тарифа ':'Тариф ')+x.name+' — '+x.price;
   document.getElementById('fsub').textContent=m==='book'?'После формы откроется страница оплаты: нажмите «Оплатить частично — 5 000 руб.». Остаток оплатите в течение 7 дней по той же ссылке из письма.':'Чек и доступ придут на почту, укажите её без ошибок.';
   var c=document.getElementById('formcard');c.style.display='block';mount(document.getElementById('gcw'),x[m],p);c.scrollIntoView({behavior:'smooth'})}
